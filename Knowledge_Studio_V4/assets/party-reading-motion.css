@@ -1,0 +1,15 @@
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 180ms ease-in both reading-out; }
+::view-transition-new(root) { animation: 280ms cubic-bezier(.2,.7,.25,1) both reading-in; }
+@keyframes reading-out { to { opacity: 0; transform: translateY(-5px); } }
+@keyframes reading-in { from { opacity: 0; transform: translateY(8px); } }
+html.reading-leave body { opacity: 0; transform: translateY(-5px); transition: opacity 140ms ease, transform 140ms ease; }
+html.reading-enter body { animation: reading-in 230ms ease-out both; }
+.party-reading-end { padding: 18px 0 40px; }
+.party-reading-link { scroll-margin-top: 120px; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root), ::view-transition-new(root), html.reading-enter body, html.reading-leave body {
+    animation: none!important; transition: none!important; opacity: 1!important; transform: none!important;
+  }
+}
