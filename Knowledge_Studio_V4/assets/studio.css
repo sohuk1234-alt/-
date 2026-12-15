@@ -1,0 +1,55 @@
+/* 공통 디자인 시스템 — 이 파일의 값으로 학습실 상단을 일괄 조정합니다. */
+:root{--studio-font:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;--studio-width:1200px;--studio-gutter:28px;--studio-ink:#202124;--studio-muted:#64666c;--studio-line:#e5e7eb;--studio-title:clamp(28px,3.5vw,40px);--studio-header-height:72px}
+.studio-header,.studio-heading,.studio-heading *,.studio-header *{font-family:var(--studio-font)!important;box-sizing:border-box}
+.studio-header{background:#fff!important;color:var(--studio-ink)!important;border-bottom:1px solid var(--studio-line);margin:0!important;padding:0!important;width:100%;z-index:41}
+.studio-header .studio-inner{max-width:var(--studio-width);margin:auto;min-height:var(--studio-header-height);padding:12px var(--studio-gutter);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.studio-header .studio-identity{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.studio-header .studio-back{font-size:12px!important;font-weight:600!important;line-height:1.4!important;letter-spacing:-.01em;color:var(--studio-muted)!important;text-decoration:none!important;white-space:nowrap}
+.studio-header .studio-brand{font-size:20px!important;font-weight:750!important;line-height:1.3!important;letter-spacing:-.04em!important;color:var(--studio-ink)!important;white-space:nowrap}
+.studio-header .studio-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
+.studio-header .studio-actions>button:not(.active){background:#fff;color:var(--studio-ink);border:1px solid var(--studio-line);border-radius:8px;font-size:13px;padding:8px 12px;line-height:1.4;white-space:nowrap}
+.studio-header a:focus-visible,.studio-header button:focus-visible{outline:2px solid #666;outline-offset:3px}
+.studio-heading{color:var(--studio-ink);text-align:left}
+.studio-heading h1,.studio-heading h2.studio-title{font-size:var(--studio-title)!important;font-weight:800!important;line-height:1.25!important;letter-spacing:-.045em!important;margin:8px 0 12px!important}
+.studio-heading .eyebrow,.studio-heading .sectionlabel{font-size:12px!important;line-height:1.5!important;letter-spacing:0!important;font-weight:650!important;color:var(--studio-muted)!important;margin:0!important}
+.studio-heading>p{font-size:15px!important;line-height:1.65!important;color:var(--studio-muted)!important;margin:6px 0!important}
+body[data-studio="inter-korean"] .layout{max-width:var(--studio-width);padding-top:28px}
+body[data-studio="parliament"] .wrap{max-width:var(--studio-width);padding-top:28px}
+body[data-studio="parliament"] .hero{padding:0 0 22px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+body[data-studio="american"] .topbar{position:sticky;top:0;backdrop-filter:none}
+body[data-studio="american"] .shell{max-width:var(--studio-width)}
+body[data-studio="american"] .landing-hero{min-height:0;padding:28px 0 28px;align-items:flex-start;justify-content:flex-start;text-align:left}
+body[data-studio="american"] .landing-hero .hero-actions{justify-content:flex-start;margin-top:18px}
+body[data-studio="american"] .hero-visual{margin-bottom:36px}
+body[data-studio="american"] #main>.panel:first-child{padding-top:28px}
+body[data-studio="sea"] .studio-heading{max-width:var(--studio-width);margin:0 auto;padding:28px var(--studio-gutter) 14px;background:#fff}
+body[data-studio="sea"] .studio-heading p{color:var(--studio-muted)}
+body[data-studio="portal"] .studio-heading{padding:40px 0 30px}
+body[data-studio="portal"] .art{height:auto;aspect-ratio:16/9;position:relative;overflow:hidden;isolation:isolate}
+body[data-studio="portal"] .art svg{transition:transform .35s ease;max-width:70%}
+body[data-studio="portal"] .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transition:filter .3s ease;z-index:1}
+body[data-studio="portal"] .art img[hidden]{display:none!important}
+body[data-studio="portal"] .course:hover .art img{filter:brightness(1.035)}
+body[data-studio="portal"] .course:focus-visible{outline:3px solid #555;outline-offset:3px}
+body[data-studio="parties"] .studio-return{font-family:var(--studio-font);font-size:12px;color:#c6cbea;white-space:nowrap;text-decoration:none}
+body[data-studio="parties"] .hero h1{font-size:clamp(46px,7vw,94px)}
+body[data-studio="parties"] .hero h1 span{font-size:.62em;margin-top:12px}
+@media(max-width:700px){:root{--studio-gutter:18px;--studio-header-height:66px}.studio-header .studio-inner{gap:8px}.studio-header .studio-brand{font-size:18px!important}.studio-header .studio-actions{justify-content:flex-start;gap:5px}.studio-header .studio-actions>button:not(.active){font-size:12px;padding:6px 9px}body[data-studio="american"] .studio-actions{width:100%}body[data-studio="portal"] .studio-heading{padding:30px 0 24px}body[data-studio="inter-korean"] .layout,body[data-studio="parliament"] .wrap{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){body[data-studio="portal"] .art svg,body[data-studio="portal"] .art img{transition:none;transform:none!important}}
+@media print{.studio-header,.studio-return{display:none!important}}
+/* 원본 학습 페이지의 야간 테마에서 상단만 눈부시지 않도록 조정 */
+body[data-studio][data-theme="dark"] .studio-heading,body[data-studio].dark .studio-heading{color:#eee;--studio-muted:#bfc3ca}
+
+.studio-party-brand{display:flex;align-items:center;gap:12px;min-width:0}.studio-party-brand .studio-return{font-size:11px}@media(max-width:480px){.studio-party-brand{gap:7px}}
+
+:root[data-theme="dark"] .studio-heading,body[data-studio].dark .studio-heading{color:#ececef;--studio-muted:#bfc3ca}
+:root[data-theme="dark"] .studio-header,body[data-studio].dark .studio-header{background:#24262b!important;color:#ececef!important;--studio-ink:#ececef;--studio-muted:#bfc3ca;--studio-line:#454851}
+:root[data-theme="dark"] .studio-header .studio-actions>button:not(.active),body[data-studio].dark .studio-header .studio-actions>button:not(.active){background:#24262b;color:#ececef}
+@media(max-width:400px){body[data-studio="american"] .studio-actions{flex-wrap:wrap}.studio-party-brand{flex-wrap:wrap;gap:2px 8px}.studio-party-brand .studio-return{font-size:10px}}
+
+/* V3: 사용자 제공 썸네일 전체 보존, 카드에 시각적 강조 */
+body[data-studio="portal"] .art{border-radius:12px;background:#14263b;margin:14px 0 17px}
+body[data-studio="portal"] .course{padding:16px}
+body[data-studio="portal"] .course:hover .arrow{transform:translate(2px,-2px)}
+body[data-studio="portal"] .arrow{transition:transform .2s ease}
+@media(prefers-reduced-motion:reduce){body[data-studio="portal"] .arrow{transition:none;transform:none!important}body[data-studio="portal"] .art img{filter:none!important}}
