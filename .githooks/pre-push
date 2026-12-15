@@ -1,0 +1,17 @@
+#!/bin/sh
+# The routine developer checkout may publish feature, fix and staging refs only.
+while read -r local_ref local_oid remote_ref remote_oid
+do
+    case "$remote_ref" in
+        refs/heads/feature/*|refs/heads/fix/*|refs/heads/staging) ;;
+        *) echo "Protected destination: $remote_ref. Use the reviewed release PR." >&2; exit 1 ;;
+    esac
+    case "$local_ref" in
+        "(delete)") echo "Ref deletion requires separate approval." >&2; exit 1 ;;
+    esac
+    if [ "$remote_oid" != "0000000000000000000000000000000000000000" ] &&
+       ! git merge-base --is-ancestor "$remote_oid" "$local_oid"; then
+        echo "Non-fast-forward update blocked; fetch and inspect the other work." >&2
+        exit 1
+    fi
+done
