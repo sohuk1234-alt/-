@@ -5,7 +5,7 @@
 ```sh
 git clone --branch staging https://github.com/sohuk1234-alt/-.git knowledge-studio
 cd knowledge-studio
-git config --local core.hooksPath .githooks
+python tools/install_hooks.py
 python tools/serve.py staging
 ```
 
@@ -44,7 +44,7 @@ Linux 실행기에서 시스템 라이브러리가 필요하면 Playwright의 `i
 3. 운영 반영 시 staging과 main 차이, 테스트 결과, 기존 운영 SHA와 후보 SHA를 사용자에게 제시한다. 명시적 승인 후 해당 후보만 반영하고 기존 Pages URL을 확인한다.
 4. 코드 복구는 배포 직전 SHA를 기준으로 되돌림 PR을 만들어 검증 후 승인받는다. 브랜치 강제 이동을 피한다. 코드 복구로 브라우저 기록이 복원되지는 않는다. 이번 버전은 저장 형식을 바꾸지 않는다. 추후 변경 시 버전별 원본 백업, 구형 읽기 호환, 중단·재시도, 백업 복원 왕복을 검증한 뒤 이행한다.
 
-로컬 pre-push 훅은 main 등 보호 대상, 삭제 및 비선형 갱신을 거부한다. 새 clone에는 설치 명령이 필요하다. API나 다른 클라이언트까지 강제하려면 저장소 규칙이 필요하며 권한 설정 변경은 별도 승인 대상이다.
+로컬 pre-push 훅은 main 등 보호 대상, 삭제 및 비선형 갱신을 거부한다. 새 clone에서 한 번 설치하면 Git 공통 디렉터리를 통해 main을 포함한 모든 worktree에 적용된다. 기존 사용자 훅·hooksPath가 있으면 설치기가 보존하고 경로를 알려준다. 실제 훅 호출은 임시 저장소에서 `python tests/hooks.py`로 확인한다. API나 다른 클라이언트까지 강제하려면 저장소 규칙이 필요하며 권한 설정 변경은 별도 승인 대상이다.
 
 ## 콘텐츠 기준과 학습 위치
 
