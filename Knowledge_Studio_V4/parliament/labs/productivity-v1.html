@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>법안 가결률 실험 · 의회정치론</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color-scheme:light;--ink:#182335;--muted:#526079;--line:#d7dfea;--paper:#fff;--tint:#f1f5fb;--blue:#274fc3;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}main{max-width:780px;padding:clamp(20px,5vw,44px);margin:auto}
+header{border-top:3px solid var(--ink);padding-top:14px}header p{margin:0;color:var(--muted);font-size:.9rem;font-weight:650}
+h1{word-break:keep-all;text-wrap:balance;margin:.8rem 0 .4rem;font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.25;letter-spacing:-.055em}p{line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.intro{margin:.55rem 0 1.3rem}.result{padding:20px;background:var(--tint);border-radius:12px}
+.value{display:flex;align-items:baseline;gap:12px}.value strong{font-size:clamp(2.3rem,8vw,3.7rem);font-variant-numeric:tabular-nums;line-height:1.12;letter-spacing:-.06em}
+.value span,.calculation{color:var(--muted)}.bar{height:10px;background:var(--line);border-radius:8px;overflow:hidden;margin:.9rem 0 .45rem}
+.bar i{display:block;height:100%;width:40%;background:var(--blue);transition:width .2s}.calculation{margin:0;font-size:.93rem}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:1.4rem 0 1.1rem}label{display:flex;align-items:baseline;justify-content:space-between;font-weight:700}
+label span{font-weight:500;font-variant-numeric:tabular-nums}input{width:100%;margin:.45rem 0 0;accent-color:var(--blue);height:30px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;font-weight:600;font-size:.92rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.65rem .8rem;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.callout{margin:1rem 0 0;color:var(--ink);min-height:1.6em}details{margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}summary{cursor:pointer;font-weight:650}
+@media(max-width:470px){.inputs{grid-template-columns:1fr;gap:8px}main{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#f1f4ff;--muted:#bbc6de;--paper:#182031;--tint:#222e44;--line:#475670;--blue:#a9bdff}}
+</style>
+</head>
+<body><main>
+<header><p>의회정치론 · 제7장 · 카드 7-3</p>
+<h1>가결 건수가 늘면 가결률도 높아질까?</h1></header>
+<p class="intro">같은 기간에 발의된 가상 법안만 추적합니다. 발의 건수와 그중 가결된 건수를 바꿔 보세요.</p>
+<section class="result" aria-label="계산 결과">
+<div class="value"><strong id="rate">40%</strong><span>가결률</span></div>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<p class="calculation" id="formula">20건 ÷ 50건 × 100 = 40%</p>
+</section>
+<div class="inputs">
+<div><label for="bills">발의 건수 <span id="bills-count">50건</span></label><input id="bills" type="range" min="0" max="100" value="50"></div>
+<div><label for="passed">가결 건수 <span id="passed-count">20건</span></label><input id="passed" type="range" min="0" max="50" value="20"></div>
+</div>
+<div class="actions" aria-label="비교 사례">
+<button type="button" data-example="50,20">기준 사례</button>
+<button type="button" data-example="100,20">발의만 두 배</button>
+<button type="button" data-example="100,30">가결도 10건 증가</button>
+</div>
+<p class="callout" id="comparison" role="status"></p>
+<details><summary>지표를 해석할 때</summary>
+<p>기존 카드 7-3의 세 지표는 발의 건수, 가결 건수, 가결률입니다. 이 실험에서는 같은 법안 집합 안에서 두 건수를 셉니다. 실제 통계를 비교할 때는 기간과 위원회 대안에 반영된 법안을 어떻게 셌는지도 확인해야 합니다.</p>
+<p>숫자는 수업용 가상 사례입니다. 기존 카드는 이 세 지표를 보충 답안으로 제시하며 교수님의 분류와 일치하는지는 미확인으로 표시합니다.</p></details>
+</main>
+<script>
+const find = id => document.getElementById(id);
+const bills = find('bills');
+const passed = find('passed');
+const decimal = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 1});
+
+function render() {
+  const total = bills.valueAsNumber;
+  const count = Math.min(passed.valueAsNumber, total);
+  passed.max = String(total);
+  passed.value = String(count);
+  passed.disabled = total === 0;
+  for (const input of [bills, passed]) {
+    find(input.id + '-count').textContent = input.value + '건';
+    input.setAttribute('aria-valuetext', input.value + '건');
+  }
+  const rate = total ? count / total * 100 : null;
+  const percent = rate === null ? '계산 불가' : decimal.format(rate) + '%';
+  find('rate').textContent = percent;
+  find('bar').style.width = (rate || 0) + '%';
+  find('formula').textContent = total ? count + '건 ÷ ' + total + '건 × 100 = ' + percent : '발의 건수가 0건이면 분모가 0이므로 가결률을 정의할 수 없습니다.';
+  let comparison = '기준 사례는 발의 50건 중 가결 20건으로 가결률이 40%입니다.';
+  if (!total) comparison = '발의 건수를 늘리면 다시 비교할 수 있습니다.';
+  else if (total !== 50 || count !== 20) {
+    const change = rate - 40;
+    const movement = change === 0 ? '가결률은 같습니다.' : '가결률은 ' + decimal.format(Math.abs(change)) + '%p ' + (change > 0 ? '높습니다.' : '낮습니다.');
+    comparison = '기준 사례와 비교하면 가결 건수는 ' + (count === 20 ? '같고, ' : Math.abs(count - 20) + '건 ' + (count > 20 ? '많고, ' : '적고, ')) + movement;
+  }
+  find('comparison').textContent = comparison;
+}
+for (const input of [bills, passed]) input.addEventListener('input', render);
+for (const button of document.querySelectorAll('[data-example]')) {
+  button.addEventListener('click', () => {
+    const [total, count] = button.dataset.example.split(',');
+    bills.value = total;
+    passed.max = total;
+    passed.value = count;
+    render();
+  });
+}
+render();
+</script></body></html>

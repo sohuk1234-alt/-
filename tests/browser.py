@@ -5,7 +5,9 @@ import os
 import re
 from pathlib import Path
 import sys
+import subprocess
 import threading
+from time import perf_counter
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -177,6 +179,73 @@ def records(page, origin, courses):
         print("legacy record, mode, edit and reload:", course, flush=True)
 
 
+def upgrade_and_lab(page, origin):
+    # Serve the old HTML at exactly the same URL for the first half of an upgrade.
+    from content import BASE, ROOT
+    path = SITE + "/parliament/index.html"
+    old = subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=ROOT)
+    route = "**/parliament/index.html*"
+    page.route(route, lambda request: request.fulfill(body=old, content_type="text/html; charset=utf-8"))
+    url = f"{origin}/-/{path}?loc=7&target=7-3"
+    page.goto(url)
+    page.locator('#card-7-3 [data-rate="missed"]').click()
+    page.locator("#readingSize").select_option("22")
+    page.locator("a.studio-back").click()
+    expect(page.locator("#recent-link")).to_be_visible()
+    snapshot = {key: saved(page, key) for key in (PARL, PREF, RECENT)}
+    page.unroute(route)
+    page.reload()
+    assert saved(page, RECENT) == snapshot[RECENT]
+    page.locator("#recent-link").click()
+    expect(page.locator("#card-7-3")).to_be_focused()
+    expect(page.locator("#card-7-3 .meta .missed")).to_be_visible()
+    expect(page.locator("#readingSize")).to_have_value("22")
+    expect(page.locator(".productivity-lab")).to_have_count(0)
+    page.goto(url + "&lab=productivity")
+    page.locator(".productivity-lab summary").focus()
+    page.keyboard.press("Enter")
+    frame = page.frame_locator(".productivity-lab iframe")
+    expect(frame.locator("#rate")).to_have_text("40%")
+    frame.get_by_role("button", name="발의만 두 배").click()
+    expect(frame.locator("#rate")).to_have_text("20%")
+    frame.get_by_role("button", name="가결도 10건 증가").click()
+    expect(frame.locator("#rate")).to_have_text("30%")
+    expect(frame.locator("#comparison")).to_contain_text("10%p")
+    slider = frame.get_by_role("slider", name="발의 건수", exact=False)
+    slider.focus()
+    page.keyboard.press("Home")
+    expect(frame.locator("#rate")).to_have_text("계산 불가")
+    expect(frame.locator("#passed")).to_be_disabled()
+    page.keyboard.press("ArrowRight")
+    expect(frame.locator("#rate")).to_have_text("0%")
+    frame.locator("#passed").focus()
+    page.keyboard.press("End")
+    expect(frame.locator("#rate")).to_have_text("100%")
+    for key in (PARL, PREF):
+        assert saved(page, key) == snapshot[key]
+    page.set_viewport_size({"width": 390, "height": 844})
+    expect(frame.locator("#formula")).to_be_visible()
+    assert frame.locator("html").evaluate("el => el.scrollWidth <= el.clientWidth")
+    page.locator(".productivity-lab a").click()
+    expect(page.locator("h1")).to_contain_text("가결률")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.go_back()
+    expect(page.locator("#card-7-3")).to_be_visible()
+    for key in (PARL, PREF):
+        assert saved(page, key) == snapshot[key]
+    started = perf_counter()
+    page.route(route, lambda request: request.fulfill(body=old, content_type="text/html; charset=utf-8"))
+    page.goto(url + "&lab=productivity")
+    expect(page.locator(".productivity-lab")).to_have_count(0)
+    expect(page.locator("#card-7-3 .meta .missed")).to_be_visible()
+    expect(page.locator("#readingSize")).to_have_value("22")
+    for key in (PARL, PREF):
+        assert saved(page, key) == snapshot[key]
+    page.unroute(route)
+    print(f"Local V4 rollback rehearsal and state check: {perf_counter() - started:.2f}s", flush=True)
+    print("same-origin V4 upgrade, gated experiment, keyboard limits and mobile lab: passed", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--course", choices=SAMPLES)
@@ -203,6 +272,8 @@ def main():
         expect(page.locator("#card-7-3")).to_be_focused()
         navigation(page, origin, courses)
         records(page, origin, courses)
+        if "parliament" in courses:
+            upgrade_and_lab(page, origin)
         page.set_viewport_size({"width": 390, "height": 844})
         for course in ["", *courses]:
             page.goto(f"{origin}/-/{SITE}/" + (course + "/" if course else ""))
