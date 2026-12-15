@@ -29,4 +29,11 @@
     footer.append(makeLink(week,id,'end'));
     chapter.append(footer);
   }
+  if (location.hash.startsWith('#reading-')) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.classList.contains('party-reading-link')) {
+      target.scrollIntoView({block:'center',behavior:'instant'});
+      target.focus({preventScroll:true});
+    }
+  }
 })();
