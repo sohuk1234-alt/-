@@ -15,6 +15,7 @@
   panel.className = 'imprint-reader';
   const tail = document.createElement('footer');
   tail.className = 'imprint-tail';
+  tail.id = 'context-reading-end';
   base.before(panel);
   base.after(tail);
   const detail = (title,body) => '<details><summary>'+html(title)+'</summary>'+body+'</details>';
@@ -24,8 +25,9 @@
     const id = unitId(n);
     const ready = config.ready.includes(id);
     const path = 'readings/'+id+'.html';
-    return '<div class="imprint-end" data-unit="'+html(id)+'"><strong>'+label(n)+' 맥락 읽기</strong>'+
+    if (!ready || (!isUS && !isNK)) return '<div class="imprint-end" data-unit="'+html(id)+'"><strong>'+label(n)+' 맥락 읽기</strong>'+
       (ready ? '<a href="'+path+'" target="_blank" rel="noopener noreferrer">새 탭에서 읽기 ↗</a>' : '<span>준비 중</span>')+'</div>';
+    return '<div class="imprint-end context-reading-card" data-unit="'+html(id)+'"><div><small>CONTEXT READING · '+label(n)+'</small><strong>'+html(units[n])+'</strong><p>핵심 개념의 연결과 직접 조작하는 실험을 읽어보세요.</p></div><div class="context-reading-actions"><a class="party-reading-link context-reading-main" href="'+path+'">맥락 읽기 →</a><a class="context-reading-new" href="'+path+'" target="_blank" rel="noopener noreferrer">새 탭 ↗</a></div></div>';
   }
   function records(n) {
     if (isUS) {
@@ -119,6 +121,7 @@
   });
   new MutationObserver(refresh).observe(base,{childList:true});
   refresh();
+  if ((isUS || isNK) && location.hash === '#context-reading-end' && !tail.hidden) requestAnimationFrame(() => { tail.scrollIntoView({block:'center',behavior:'instant'}); tail.querySelector('a.context-reading-main')?.focus({preventScroll:true}); });
   if(!isUS && !isNK){
     const wrap=document.querySelector('.wrap');
     const home=document.createElement('section');
