@@ -19,8 +19,8 @@ function applySize(){document.documentElement.style.setProperty('--reading-size'
 const smaller=btn('가−',()=>{size=Math.max(16,size-1);applySize()});smaller.setAttribute('aria-label','본문 글자 작게');
 const bigger=btn('가+',()=>{size=Math.min(24,size+1);applySize()});bigger.setAttribute('aria-label','본문 글자 크게');applySize();
 const tocButton=btn('목차',()=>{toc.hidden=!toc.hidden;tocButton.setAttribute('aria-expanded',String(!toc.hidden));if(!toc.hidden&&document.body.classList.contains('reader-focus')){document.body.classList.remove('reader-focus');focus.setAttribute('aria-pressed','false')}});tocButton.setAttribute('aria-expanded','true');
-const focus=btn('집중 모드',()=>{const on=document.body.classList.toggle('reader-focus');focus.setAttribute('aria-pressed',String(on));tocButton.setAttribute('aria-expanded',String(!on&&!toc.hidden))});focus.setAttribute('aria-pressed','false');
-const review=btn('시험 점검',()=>sections[sections.length-1]?.scrollIntoView({block:'start'}));
+const focus=btn('집중 모드',()=>{const on=document.body.classList.toggle('reader-focus');focus.setAttribute('aria-pressed',String(on));if(on){filter='all';sel.value='all';update()}tocButton.setAttribute('aria-expanded',String(!on&&!toc.hidden))});focus.setAttribute('aria-pressed','false');
+const review=btn('시험 점검',()=>sections.find(s=>s.querySelector('details'))?.scrollIntoView({block:'start'}));
 const percent=el('span','reader-count','읽기 0%');tools.append(smaller,bigger,tocButton,focus,review,percent);
 const flow=header.querySelector('.flow');if(flow){const parts=flow.textContent.split(/\s*→\s*|\s*↔\s*/).filter(Boolean);const separators=flow.textContent.match(/→|↔/g)||[];if(parts.length>1){const original=flow.textContent;const wrap=el('div','flow flow-steps');wrap.setAttribute('aria-label',original);parts.forEach((p,i)=>{if(i)wrap.append(el('span','flow-arrow',separators[i-1]||'→'));const n=el('div','flow-step');n.append(el('span','',String(i+1).padStart(2,'0')),document.createTextNode(p));wrap.append(n)});flow.replaceWith(wrap)}}
 const labels={new:'미학습',review:'복습 필요',done:'이해 완료'};
