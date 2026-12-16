@@ -139,8 +139,28 @@
     });
   }
 
+  const templates = {
+  "functions": "<figure class=\"figure concept-lab\" id=\"basic-lab-week-02\" data-concept-lab=\"demands\" aria-labelledby=\"basic-lab-week-02-heading\">\n<div class=\"cl-kicker\">개념 실습</div><h3 id=\"basic-lab-week-02-heading\">같은 요구를 가지고 서로 다른 공약 만들기</h3><p class=\"cl-lead\">학생은 교육비 지원, 교사는 교육환경 개선, 납세자는 추가 부담 억제를 요구한다. 기존 예산 3단위를 유지한 채 우선순위를 선택해 보자.</p>\n<div data-controls></div><div data-outcome aria-live=\"polite\"></div>\n<details class=\"cl-check\"><summary>세 집단의 요구를 듣기만 하면 왜 아직 이익집약이 아닐까?</summary><p>요구를 드러내는 것은 이익표출이다. 충돌하는 요구의 우선순위를 정해 실행할 정책 대안으로 묶는 것이 이익집약이다.</p></details>\n<figcaption class=\"caption\">CL-2 · 가상 예산과 정책 조합. 예산 단위는 교육용이고 실제 정책 효과는 예측하지 않는다.</figcaption></figure>",
+  "origins": "<figure class=\"figure concept-lab\" id=\"basic-lab-week-03\" data-concept-lab=\"origins\" aria-labelledby=\"basic-lab-week-03-heading\">\n<div class=\"cl-kicker\">개념 실습</div><h3 id=\"basic-lab-week-03-heading\">누가 먼저 조직했는가?</h3><p class=\"cl-lead\">같은 조직도를 두고 정당의 출발점을 바꿔 보자. 실선과 화살표가 선택한 경로를 보여준다.</p>\n<div data-controls></div><div data-outcome aria-live=\"polite\"></div>\n<details class=\"cl-check\"><summary>지금 의회에 진출했다는 사실로 정당의 기원을 판단할 수 있을까?</summary><p>판단하려면 조직화가 의원 집단에서 시작됐는지, 노조·사회단체 같은 의회 밖 조직에서 시작됐는지 살펴야 한다.</p></details>\n<figcaption class=\"caption\">CL-2 · 뒤베르제의 두 경로를 도식화했다. 현실에서는 여러 경로가 결합할 수 있다.</figcaption></figure>",
+  "cleavages": "<figure class=\"figure concept-lab\" id=\"basic-lab-week-04\" data-concept-lab=\"cleavage\" aria-labelledby=\"basic-lab-week-04-heading\">\n<div class=\"cl-kicker\">개념 실습</div><h3 id=\"basic-lab-week-04-heading\">갈등은 어디서 정치적으로 막히는가?</h3><p class=\"cl-lead\">임금과 노동조건을 둘러싼 갈등은 그대로 둔다. 집단 정체성과 조직화 조건, 의회 접근 기회를 따로 바꿔 보자.</p>\n<div data-controls></div><div data-outcome aria-live=\"polite\"></div>\n<details class=\"cl-check\"><summary>둘 다 의석이 없더라도, 조직화가 안 된 경우와 의회 진입이 막힌 경우는 어떻게 다를까?</summary><p>첫 경우는 공유 정체성 또는 지속적인 조직의 문제다. 둘째는 조직화된 요구가 대표성 장벽을 만난 경우다.</p></details>\n<figcaption class=\"caption\">CL-2 · 구조·정체성·조직과 대표성 장벽을 구별하는 모형. 실제 역사가 이 순서대로 진행되거나 의석이 생긴다는 뜻은 아니다.</figcaption></figure>",
+  "ideology": "<figure class=\"figure concept-lab\" id=\"basic-lab-week-05\" data-concept-lab=\"spatial\" aria-labelledby=\"basic-lab-week-05-heading\">\n<div class=\"cl-kicker\">개념 실습</div><h3 id=\"basic-lab-week-05-heading\">같은 유권자, 두 가지 선택 기준</h3><p class=\"cl-lead\">+40에서 어떤 정당이 선택될지 먼저 예상해 보자. 유권자 하나와 다섯 정당의 위치를 두 모형에 똑같이 넣는다.</p>\n<div data-controls></div><div data-outcome aria-live=\"polite\"></div>\n<details class=\"cl-check\"><summary>+40에서 두 모형이 서로 다른 정당을 고르는 이유는?</summary><p>B당은 거리가 10으로 가장 짧다. 교육용 방향성 점수에서는 같은 찬성 방향의 A당이 입장 강도가 더 커 가장 높은 점수를 얻는다.</p></details>\n<figcaption class=\"caption\">CL-2 · 가상 FTA 사례. 방향×강도는 허용 범위 등 추가 조건을 생략한 단순화이며, 실제 투표를 예측하지 않는다.</figcaption></figure>",
+  "systems": "<figure class=\"figure concept-lab\" id=\"basic-lab-week-06\" data-concept-lab=\"coalition\" aria-labelledby=\"basic-lab-week-06-heading\">\n<div class=\"cl-kicker\">개념 실습</div><h3 id=\"basic-lab-week-06-heading\">같은 15석, 달라지는 협상 조건</h3><p class=\"cl-lead\">C의 15석과 과반선 51석을 고정하고 의석 분포를 바꿔 보자. A와 B가 서로 연정을 검토할 수 있는지도 바꿀 수 있다.</p>\n<div data-controls></div><div data-outcome aria-live=\"polite\"></div>\n<details class=\"cl-check\"><summary>C가 포함된 연합이 모두 과반이면 C가 언제나 다수파 구성에 필수일까?</summary><p>A 단독으로 과반이거나 A+B가 가능한 경우 C가 없는 다수파 대안이 있다. 의석과 정치적으로 가능한 대안 연합을 함께 봐야 한다.</p></details>\n<figcaption class=\"caption\">CL-2 · 강의의 가상 의석 비교. 기준선은 51석이다. 과반은 실제 연정의 성립을 보장하지 않는다.</figcaption></figure>",
+  "organization": "<figure class=\"figure concept-lab\" id=\"basic-lab-week-07\" data-concept-lab=\"organization\" aria-labelledby=\"basic-lab-week-07-heading\">\n<div class=\"cl-kicker\">개념 실습</div><h3 id=\"basic-lab-week-07-heading\">같은 정당, 바뀌는 선거운동 조직</h3><p class=\"cl-lead\">정당과 선거는 그대로 두고 동원에 의존하는 자원을 바꿔 보자. 연결선과 아래 세 항목으로 차이를 확인할 수 있다.</p>\n<div data-controls></div><div data-outcome aria-live=\"polite\"></div>\n<details class=\"cl-check\"><summary>선거가 같아도 왜 조직에서 중요해지는 사람이 달라질까?</summary><p>당비와 활동을 모으려면 당원·지역조직과 당 관료가 중요하다. 조사·미디어 전문성이 필요해지면 전문가와 후보의 역할이 커진다.</p></details>\n<figcaption class=\"caption\">CL-2 · 파네비안코의 이상형 비교. 선은 강조된 연결을 나타내며, 실제 영향력 수치가 아니다. 당원과 전문가가 함께 활동할 수 있다.</figcaption></figure>"
+};
+  for (const [chapter, markup] of Object.entries(templates)) {
+    const host = document.getElementById(chapter + '-labs');
+    if (!host) continue;
+    if (chapter === 'systems') host.insertAdjacentHTML('beforeend', markup);
+    else host.innerHTML = markup;
+  }
+
   const labs = {demands,origins,cleavage,spatial,coalition,organization};
   for (const root of document.querySelectorAll('[data-concept-lab]')) {
     labs[root.dataset.conceptLab]?.(root,root.querySelector('[data-controls]'),root.querySelector('[data-outcome]'));
+  }
+  if (/^#basic-lab-week-0[2-7]$/.test(location.hash)) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.closest('[data-level][hidden]')) showMode(2, false);
+    if (target) requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
   }
 })();
