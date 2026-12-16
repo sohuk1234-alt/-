@@ -5,7 +5,7 @@
   const isNK = course === 'inter-korean';
   const base = document.querySelector(isUS ? '#main' : isNK ? '#content' : '#view');
   const config = window.StudioReadings[course];
-  if (isUS || isNK) {
+  {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
     style.href = '../assets/party-reading-motion.css';
@@ -37,8 +37,7 @@
   function reading(n) {
     const id = unitId(n);
     const ready = config.ready.includes(id);
-    const link = isUS || isNK ? readingLink(n,'end') :
-      '<a href="readings/'+html(id)+'.html" target="_blank" rel="noopener noreferrer">새 탭에서 읽기 ↗</a>';
+    const link = readingLink(n,'end');
     return '<div class="imprint-end" data-unit="'+html(id)+'"><strong>'+label(n)+' 맥락 읽기</strong>'+
       (ready ? link : '<span>준비 중</span>')+'</div>';
   }
@@ -113,7 +112,7 @@
     if(active===n)return;
     active=n;
     tail.innerHTML=reading(n);
-    const startLink = (isUS || isNK) && config.ready.includes(unitId(n)) ?
+    const startLink = config.ready.includes(unitId(n)) ?
       '<p class="imprint-reading-start">'+readingLink(n,'start')+'</p>' : '';
     panel.innerHTML=startLink+(course==='parliament'?comparePanel(n):'')+'<details class="imprint-review"><summary>시간별 복습 · '+label(n)+'</summary><div class="imprint-options">'+
       [1,3,10,30,60].map(m=>'<button type="button" data-duration="'+m+'" aria-pressed="false">'+(m===60?'심층 탐구':m+'분')+'</button>').join('')+'</div><div class="imprint-body"></div></details>';
@@ -136,7 +135,7 @@
   });
   new MutationObserver(refresh).observe(base,{childList:true});
   refresh();
-  if ((isUS || isNK) && /^#reading-week-\d{2}-(start|end)$/.test(location.hash)) {
+  if (/^#reading-(week|chapter)-\d{2}-(start|end)$/.test(location.hash)) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const link = document.getElementById(location.hash.slice(1));
       if (!link) return;

@@ -1,0 +1,67 @@
+/* Knowledge Studio · inter-Korean context readings only */
+.ink-reading {
+  --ink:#222c38; --quiet:#526477; --navy:#213951; --accent:#2e5679;
+  --line:#dce4ea; --surface:#f6f8fa; --paper:#fffdfa; --lab:#edf3f8;
+  --reading-sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --reading-display:"Noto Serif KR","AppleMyungjo","Batang",Georgia,serif;
+  background:var(--paper);color:var(--ink);font-family:var(--reading-sans);
+  font-size:clamp(17px,1.1vw + 10px,19px);line-height:1.86;letter-spacing:-.014em;
+}
+.ink-reading .top{background:#fffdfaF5;border-color:var(--line)}
+.ink-reading .topinner{font-size:13px;gap:6px 20px;color:var(--navy)}
+.ink-reading .topinner a{color:var(--accent)}
+.ink-reading .progress{height:2px;background:#e0e8ed}
+.ink-reading .progress i{background:#446b89}
+.ink-reading .hero {
+  position:relative;overflow:hidden;
+  background:linear-gradient(105deg,#eef2f6 2%,#e7eef4 74%,#e4ebf0 100%);
+  color:var(--navy);border-bottom:1px solid #d2dee7;
+  padding-block:clamp(37px,6vw,80px) clamp(30px,5vw,62px);
+}
+.ink-reading .hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,transparent 0 28px,#466a8514 29px 30px);
+  mask-image:linear-gradient(90deg,transparent 68%,#000 100%);
+}
+.ink-reading .hero h1{font-family:var(--reading-display);font-weight:700;line-height:1.25;font-size:clamp(33px,4.1vw,57px);letter-spacing:-.038em;margin:.2em 0 .42em}
+.ink-reading .hero h2{max-width:37ch;font-size:clamp(19px,2vw,26px);line-height:1.55;color:#243f59}
+.ink-reading .hero p{max-width:58ch;color:#40566a;line-height:1.72}
+.ink-reading .hero .kicker,.ink-reading .hero .tag{color:#355575}
+.ink-reading .hero .tag{background:#fff9;border:1px solid #d2dfe8;margin:14px 0 0}
+.ink-reading .layout{max-width:1080px;grid-template-columns:210px minmax(0,730px);gap:clamp(26px,4vw,58px);padding-top:42px}
+.ink-reading .toc{border-color:var(--line);padding-left:18px}
+.ink-reading .toc a{color:var(--quiet);padding-block:8px;font-weight:520}
+.ink-reading .toc a.active{color:var(--navy);font-weight:750}
+.ink-reading .section{border-color:var(--line);padding-bottom:34px;margin-bottom:31px}
+.ink-reading .num{font-family:var(--reading-sans);letter-spacing:.12em;font-size:11px;color:var(--accent)}
+.ink-reading .section h2{line-height:1.36;letter-spacing:-.035em;margin:0 0 15px;color:var(--navy)}
+.ink-reading .section p{margin-bottom:1.03em}
+.ink-reading .section p strong{color:var(--navy)}
+.ink-reading .source{color:var(--quiet);font-size:13px;line-height:1.55;margin-top:6px}
+.ink-reading .source a,.ink-reading .sourcebox a{color:var(--accent)}
+.ink-reading .tag{color:var(--accent);background:#edf3f7;letter-spacing:.005em}
+.ink-reading .lab{background:var(--lab);border:1px solid #d6e3ed;border-left:3px solid #6786a1;border-radius:12px;margin-block:25px}
+.ink-reading .lab h3,.ink-reading .result strong,.ink-reading .lab .kicker{color:var(--navy)}
+.ink-reading .lab .limit{font-size:13px!important;color:var(--quiet)}
+.ink-reading .lab label{line-height:1.55}
+.ink-reading .lab select{min-height:44px}
+.ink-reading .result{border-color:#d6e3ed;line-height:1.7;color:var(--ink)}
+.ink-reading .result :where(.pair,.chip){min-width:0}
+.ink-reading .end{background:var(--surface);border-color:var(--line)}
+.ink-reading :where(a,button,input,select):focus-visible{outline:3px solid #2f5a7d;outline-offset:4px}
+@media(max-width:760px){
+ .ink-reading .hero{padding-inline:19px}
+ .ink-reading .hero::after{display:none}
+ .ink-reading .layout{padding:24px 18px 48px}
+ .ink-reading .toc{padding:12px 14px;background:var(--surface)}
+ .ink-reading .toc a{line-height:1.55;padding:7px 0}
+ .ink-reading .section{margin-bottom:23px;padding-bottom:27px}
+ .ink-reading .lab{padding:15px}
+ .ink-reading .result{padding:12px}
+}
+@media(print){
+ .ink-reading,.ink-reading .hero{background:white}
+ .ink-reading .hero::after{display:none}
+ .ink-reading .hero,.ink-reading .hero p,.ink-reading .hero h2{color:#222c38}
+}
+
