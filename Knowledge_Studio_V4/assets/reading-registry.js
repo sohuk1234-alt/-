@@ -11,7 +11,15 @@ window.StudioReadings = {
       15
     ],
     "map": {},
-    "ready": []
+    "ready": [
+      "week-09",
+      "week-10",
+      "week-11",
+      "week-12",
+      "week-13",
+      "week-14",
+      "week-15"
+    ]
   },
   "inter-korean": {
     "kind": "week",
@@ -25,7 +33,15 @@ window.StudioReadings = {
       14
     ],
     "map": {},
-    "ready": []
+    "ready": [
+      "week-08",
+      "week-09",
+      "week-10",
+      "week-11",
+      "week-12",
+      "week-13",
+      "week-14"
+    ]
   },
   "parliament": {
     "kind": "chapter",

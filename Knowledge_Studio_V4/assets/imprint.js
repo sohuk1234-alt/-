@@ -5,6 +5,15 @@
   const isNK = course === 'inter-korean';
   const base = document.querySelector(isUS ? '#main' : isNK ? '#content' : '#view');
   const config = window.StudioReadings[course];
+  if (isUS || isNK) {
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = '../assets/party-reading-motion.css';
+    document.head.append(style);
+    const motion = document.createElement('script');
+    motion.src = '../assets/party-reading-motion.js';
+    document.head.append(motion);
+  }
   const units = isUS ? Object.fromEntries(d.weeks.map(w => [w.n,w.title])) : isNK ? DATA.weeks : chapters;
   const label = n => isUS || isNK ? n+'주차' : '제'+n+'장';
   const unitId = n => config.map[n] || config.kind+'-'+String(n).padStart(2,'0');
@@ -20,12 +29,18 @@
   const detail = (title,body) => '<details><summary>'+html(title)+'</summary>'+body+'</details>';
   const list = items => '<ul>'+items.map(x=>'<li>'+html(x)+'</li>').join('')+'</ul>';
   const ref = text => detail('출처 · 확신도','<p>'+html(text)+'</p>');
+  function readingLink(n, position) {
+    const id = unitId(n);
+    return '<a class="party-reading-link" id="reading-'+html(id)+'-'+position+
+      '" href="readings/'+html(id)+'.html?from='+position+'">맥락 읽기 →</a>';
+  }
   function reading(n) {
     const id = unitId(n);
     const ready = config.ready.includes(id);
-    const path = 'readings/'+id+'.html';
+    const link = isUS || isNK ? readingLink(n,'end') :
+      '<a href="readings/'+html(id)+'.html" target="_blank" rel="noopener noreferrer">새 탭에서 읽기 ↗</a>';
     return '<div class="imprint-end" data-unit="'+html(id)+'"><strong>'+label(n)+' 맥락 읽기</strong>'+
-      (ready ? '<a href="'+path+'" target="_blank" rel="noopener noreferrer">새 탭에서 읽기 ↗</a>' : '<span>준비 중</span>')+'</div>';
+      (ready ? link : '<span>준비 중</span>')+'</div>';
   }
   function records(n) {
     if (isUS) {
@@ -98,7 +113,9 @@
     if(active===n)return;
     active=n;
     tail.innerHTML=reading(n);
-    panel.innerHTML=(course==='parliament'?comparePanel(n):'')+'<details class="imprint-review"><summary>시간별 복습 · '+label(n)+'</summary><div class="imprint-options">'+
+    const startLink = (isUS || isNK) && config.ready.includes(unitId(n)) ?
+      '<p class="imprint-reading-start">'+readingLink(n,'start')+'</p>' : '';
+    panel.innerHTML=startLink+(course==='parliament'?comparePanel(n):'')+'<details class="imprint-review"><summary>시간별 복습 · '+label(n)+'</summary><div class="imprint-options">'+
       [1,3,10,30,60].map(m=>'<button type="button" data-duration="'+m+'" aria-pressed="false">'+(m===60?'심층 탐구':m+'분')+'</button>').join('')+'</div><div class="imprint-body"></div></details>';
     panel.querySelector('[data-duration]').setAttribute('aria-pressed','true');
     panel.querySelector('.imprint-body').innerHTML=study(n,1);
@@ -119,6 +136,14 @@
   });
   new MutationObserver(refresh).observe(base,{childList:true});
   refresh();
+  if ((isUS || isNK) && /^#reading-week-\d{2}-(start|end)$/.test(location.hash)) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const link = document.getElementById(location.hash.slice(1));
+      if (!link) return;
+      link.scrollIntoView({block:'center',behavior:'instant'});
+      link.focus({preventScroll:true});
+    }));
+  }
   if(!isUS && !isNK){
     const wrap=document.querySelector('.wrap');
     const home=document.createElement('section');
