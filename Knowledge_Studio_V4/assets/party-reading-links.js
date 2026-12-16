@@ -8,6 +8,13 @@
   const motion = document.createElement('script');
   motion.src = '../assets/party-reading-motion.js';
   document.head.append(motion);
+  const labStyle = document.createElement('link');
+  labStyle.rel = 'stylesheet';
+  labStyle.href = '../assets/party-concept-labs.css';
+  document.head.append(labStyle);
+  const labs = document.createElement('script');
+  labs.src = '../assets/party-concept-labs.js';
+  document.head.append(labs);
   function makeLink(week, id, position) {
     const link = document.createElement('a');
     link.className = 'btn party-reading-link';
