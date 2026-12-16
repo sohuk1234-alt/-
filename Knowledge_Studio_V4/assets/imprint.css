@@ -22,3 +22,6 @@
 .imprint-pair .imprint-options button[aria-pressed=true]{background:#f6ede6;color:#282529}
 .pair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:22px;line-height:1.8}
 .pair-grid article[hidden]{display:none}.pair-grid details{color:#e6c9b2}
+
+.imprint-reading-start .party-reading-link,.imprint-end .party-reading-link{display:inline-block;padding:8px 14px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font-weight:650}
+.imprint-reading-start .party-reading-link:hover,.imprint-end .party-reading-link:hover{text-decoration:underline}
