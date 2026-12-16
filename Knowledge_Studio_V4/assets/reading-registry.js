@@ -56,6 +56,15 @@ window.StudioReadings = {
       12
     ],
     "map": {},
-    "ready": []
+    "ready": [
+      "chapter-05",
+      "chapter-06",
+      "chapter-07",
+      "chapter-08",
+      "chapter-09",
+      "chapter-10",
+      "chapter-11",
+      "chapter-12"
+    ]
   }
 };

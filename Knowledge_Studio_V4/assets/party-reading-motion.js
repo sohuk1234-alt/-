@@ -17,9 +17,9 @@
   window.addEventListener('pageshow', reveal);
   if (document.readyState === 'complete') reveal();
   document.addEventListener('click', event => {
-    const link = event.target.closest('a.party-reading-link, a#return-link');
+    const link = event.target.closest('a.party-reading-link, a#return-link, a[data-reading-return]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
-        event.shiftKey || event.altKey || reduced.matches || (nativeTransition && link.id !== 'return-link')) return;
+        event.shiftKey || event.altKey || reduced.matches || (nativeTransition && !link.matches('#return-link, [data-reading-return]'))) return;
     const next = new URL(link.href);
     if (next.origin !== location.origin || next.pathname === location.pathname) return;
     event.preventDefault();
