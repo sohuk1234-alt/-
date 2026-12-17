@@ -37,3 +37,6 @@
     setTimeout(() => location.assign(next.href), 145);
   });
 })();
+
+// Shared read-aloud player: load once from this asset's own directory.
+(()=>{if(window.__studioReaderRequested)return;const src=document.currentScript?.src;if(!src)return;window.__studioReaderRequested=true;const script=document.createElement('script');script.src=new URL('studio-read-aloud.js',src).href;script.onerror=()=>{window.__studioReaderRequested=false};document.head.append(script)})();
