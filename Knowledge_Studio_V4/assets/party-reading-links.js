@@ -15,6 +15,19 @@
   const labs = document.createElement('script');
   labs.src = '../assets/party-concept-labs.js';
   document.head.append(labs);
+  // Dedicated reading entry: only the party course loads this asset.
+  const heroButtons = document.querySelector('body[data-studio="parties"] .hero-buttons');
+  if (heroButtons && !document.getElementById('party-parallel-reading-entry')) {
+    const entry = document.createElement('a');
+    entry.id = 'party-parallel-reading-entry';
+    entry.className = 'btn';
+    entry.href = 'parallel-reading.html?v=20261217-3';
+    entry.textContent = '맥락·사례·디테일 읽기 →';
+    entry.setAttribute('aria-label', '기말 심화 읽기: 맥락, 사례, 디테일 학습');
+    entry.style.cssText = 'background:#f5eee3;color:#3b3025;border:1px solid #d7c5aa;font-weight:750;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:normal';
+    heroButtons.append(entry);
+    heroButtons.style.flexWrap = 'wrap';
+  }
   function makeLink(week, id, position) {
     const link = document.createElement('a');
     link.className = 'btn party-reading-link';
